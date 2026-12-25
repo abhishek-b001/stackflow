@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { IconBrandGithub, IconBrandGoogle } from "@tabler/icons-react";
 import { useAuthStore } from "@/store/Auth";
 import Link from "next/link";
+import { useState } from "react";
 
 const BottomGradient = () => {
   return (
@@ -26,8 +27,8 @@ const LabelInputContainer = ({ children, className }) => {
 
 export default function Register() {
   const { login, createAccount } = useAuthStore();
-  const [isLoading, setIsLoading] = React.useState(false);
-  const [error, setError] = React.useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
