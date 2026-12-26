@@ -41,7 +41,7 @@ const Page = async ({ params, searchParams }) => {
         <p>{answers.total} answers</p>
       </div>
       <div className="mb-4 max-w-3xl space-y-6">
-        {answers.documents.map((ans) => (
+        {answers.rows.map((ans) => (
           <div key={ans.$id}>
             <div className="max-h-40 overflow-auto">
               <MarkdownPreview

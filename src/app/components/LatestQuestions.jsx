@@ -57,7 +57,7 @@ const LatestQuestions = async () => {
   console.log(questions);
   return (
     <div className="space-y-6">
-      {questions.documents.map((question) => (
+      {questions.rows.map((question) => (
         <QuestionCard key={question.$id} ques={question} />
       ))}
     </div>

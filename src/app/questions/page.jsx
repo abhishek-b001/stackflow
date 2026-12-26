@@ -93,7 +93,7 @@ const Page = async ({ searchParams }) => {
         <p>{questions.total} questions</p>
       </div>
       <div className="mb-4 max-w-3xl space-y-6">
-        {questions.documents.map((ques) => (
+        {questions.rows.map((ques) => (
           <QuestionCard key={ques.$id} ques={ques} />
         ))}
       </div>
