@@ -104,7 +104,7 @@ const Answers = ({ answers: initialAnswers, questionId }) => {
                       name: answer.author.name,
                       width: 36,
                       height: 36,
-                    }).href
+                    })
                   }
                   alt={answer.author.name}
                   className="rounded-lg"

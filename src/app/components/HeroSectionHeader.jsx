@@ -93,8 +93,8 @@ const HeroSectionHeader = () => {
           </div>
         </div>
         <div className="flex items-center justify-center">
-          <div className="relative max-w-[32rem] overflow-hidden">
-            <IconCloud iconSlugs={slugs} />
+          <div className="relative flex max-w-[36rem] items-center justify-center overflow-hidden">
+            <IconCloud iconSlugs={slugs} showControl={false} />
           </div>
         </div>
       </div>

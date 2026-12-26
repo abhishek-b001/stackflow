@@ -23,7 +23,7 @@ const Layout = ({ children }) => {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center py-12">
+    <div className="relative flex min-h-screen flex-col items-center justify-center pb-12 pt-28">
       <BackgroundBeams />
       <div className="relative">{children}</div>
     </div>

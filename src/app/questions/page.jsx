@@ -6,7 +6,7 @@ import {
   questionCollection,
 } from "@/models/name";
 import { Query } from "node-appwrite";
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
 import ShimmerButton from "@/components/magicui/shimmer-button";
 import QuestionCard from "@/components/QuestionCard";
@@ -14,6 +14,7 @@ import Pagination from "@/components/Pagination";
 import Search from "./Search";
 
 const Page = async ({ searchParams }) => {
+  searchParams = await searchParams;
   searchParams.page ||= "1";
 
   const queries = [
@@ -87,7 +88,9 @@ const Page = async ({ searchParams }) => {
         </Link>
       </div>
       <div className="mb-4">
-        <Search />
+        <Suspense fallback={<div>Loading search...</div>}>
+          <Search />
+        </Suspense>
       </div>
       <div className="mb-4">
         <p>{questions.total} questions</p>
@@ -97,7 +100,9 @@ const Page = async ({ searchParams }) => {
           <QuestionCard key={ques.$id} ques={ques} />
         ))}
       </div>
-      <Pagination total={questions.total} limit={25} />
+      <Suspense fallback={<div>Loading pagination...</div>}>
+        <Pagination total={questions.total} limit={25} />
+      </Suspense>
     </div>
   );
 };

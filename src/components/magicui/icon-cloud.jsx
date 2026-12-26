@@ -12,11 +12,23 @@ function easeOutCubic(t) {
 export function IconCloud({
   icons,
   images,
+  iconSlugs,
   showControl = true
 }) {
+  const resolvedImages = useMemo(() => {
+    if (images) return images
+    if (iconSlugs?.length) {
+      return iconSlugs.map((slug) => `https://cdn.simpleicons.org/${slug}`)
+    }
+    return undefined
+  }, [images, iconSlugs])
   const canvasRef = useRef(null)
   const [isDragging, setIsDragging] = useState(false)
-  const [isPaused, setIsPaused] = useState(false)
+  const [isPaused, setIsPaused] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
   const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 })
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const [targetRotation, setTargetRotation] = useState(null)
@@ -28,10 +40,6 @@ export function IconCloud({
   // Pause animation if user prefers reduced motion
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (mediaQuery.matches) {
-      setIsPaused(true)
-    }
-
     const handleChange = (e) => {
       setIsPaused(e.matches)
     }
@@ -42,19 +50,19 @@ export function IconCloud({
 
   // Create icon canvases once when icons/images change
   useEffect(() => {
-    if (!icons && !images) return
+    if (!icons && !resolvedImages) return
 
-    const items = icons ?? images ?? []
+    const items = icons ?? resolvedImages ?? []
     imagesLoadedRef.current = new Array(items.length).fill(false)
 
     const newIconCanvases = items.map((item, index) => {
       const offscreen = document.createElement("canvas")
-      offscreen.width = 40
-      offscreen.height = 40
+      offscreen.width = 52
+      offscreen.height = 52
       const offCtx = offscreen.getContext("2d")
 
       if (offCtx) {
-        if (images) {
+        if (resolvedImages) {
           // Handle image URLs directly
           const img = new Image()
           img.crossOrigin = "anonymous"
@@ -64,18 +72,21 @@ export function IconCloud({
 
             // Create circular clipping path
             offCtx.beginPath()
-            offCtx.arc(20, 20, 20, 0, Math.PI * 2)
+            offCtx.arc(26, 26, 26, 0, Math.PI * 2)
             offCtx.closePath()
             offCtx.clip()
 
             // Draw the image
-            offCtx.drawImage(img, 0, 0, 40, 40)
+            offCtx.drawImage(img, 0, 0, 52, 52)
 
+            imagesLoadedRef.current[index] = true
+          }
+          img.onerror = () => {
             imagesLoadedRef.current[index] = true
           }
         } else {
           // Handle SVG icons
-          offCtx.scale(0.4, 0.4)
+          offCtx.scale(0.52, 0.52)
           const svgString = renderToString(item)
           const img = new Image()
           img.src = "data:image/svg+xml;base64," + btoa(svgString)
@@ -90,11 +101,11 @@ export function IconCloud({
     })
 
     iconCanvasesRef.current = newIconCanvases
-  }, [icons, images])
+  }, [icons, resolvedImages])
 
   // Generate initial icon positions on a sphere
   const iconPositions = useMemo(() => {
-    const items = icons ?? images ?? []
+    const items = icons ?? resolvedImages ?? []
     const newIcons = []
     const numIcons = items.length || 20
 
@@ -111,16 +122,16 @@ export function IconCloud({
       const z = Math.sin(phi) * r
 
       newIcons.push({
-        x: x * 100,
-        y: y * 100,
-        z: z * 100,
+        x: x * 155,
+        y: y * 155,
+        z: z * 155,
         scale: 1,
         opacity: 1,
         id: i,
       })
     }
     return newIcons
-  }, [icons, images])
+  }, [icons, resolvedImages])
 
   // Handle mouse events
   const handleMouseDown = (e) => {
@@ -146,8 +157,8 @@ export function IconCloud({
       const screenX = canvasRef.current.width / 2 + rotatedX
       const screenY = canvasRef.current.height / 2 + rotatedY
 
-      const scale = (rotatedZ + 200) / 300
-      const radius = 20 * scale
+      const scale = (rotatedZ + 310) / 465
+      const radius = 26 * scale
       const dx = x - screenX
       const dy = y - screenY
 
@@ -258,8 +269,8 @@ export function IconCloud({
           const rotatedZ = icon.x * sinY + icon.z * cosY
           const rotatedY = icon.y * cosX + rotatedZ * sinX
 
-          const scale = (rotatedZ + 200) / 300
-          const opacity = Math.max(0.2, Math.min(1, (rotatedZ + 150) / 200))
+          const scale = (rotatedZ + 310) / 465
+          const opacity = Math.max(0.2, Math.min(1, (rotatedZ + 220) / 310))
 
           ctx.save()
           ctx.translate(
@@ -269,18 +280,18 @@ export function IconCloud({
           ctx.scale(scale, scale)
           ctx.globalAlpha = opacity
 
-          if (icons || images) {
+          if (icons || resolvedImages) {
             // Only try to render icons/images if they exist
             if (
               iconCanvasesRef.current[index] &&
               imagesLoadedRef.current[index]
             ) {
-              ctx.drawImage(iconCanvasesRef.current[index], -20, -20, 40, 40)
+              ctx.drawImage(iconCanvasesRef.current[index], -26, -26, 52, 52)
             }
           } else {
             // Show numbered circles if no icons/images are provided
             ctx.beginPath()
-            ctx.arc(0, 0, 20, 0, Math.PI * 2)
+            ctx.arc(0, 0, 26, 0, Math.PI * 2)
             ctx.fillStyle = "#4444ff"
             ctx.fill()
             ctx.fillStyle = "white"
@@ -294,7 +305,7 @@ export function IconCloud({
         })
 
         const hasPendingAssets =
-          Boolean(icons || images) &&
+          Boolean(icons || resolvedImages) &&
           !imagesLoadedRef.current.every((loaded) => loaded)
         const shouldContinue =
           !isPaused || isDragging || targetRotation !== null || hasPendingAssets
@@ -314,7 +325,7 @@ export function IconCloud({
     }
   }, [
     icons,
-    images,
+    resolvedImages,
     iconPositions,
     isDragging,
     isPaused,
@@ -326,13 +337,13 @@ export function IconCloud({
     <div className="relative inline-block">
       <canvas
         ref={canvasRef}
-        width={400}
-        height={400}
+        width={500}
+        height={500}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseUp}
-        className="rounded-lg"
+        className="h-auto max-w-full rounded-lg"
         aria-label="Interactive 3D Icon Cloud"
         role="img"
       />
@@ -350,3 +361,5 @@ export function IconCloud({
     </div>
   )
 }
+
+export default IconCloud

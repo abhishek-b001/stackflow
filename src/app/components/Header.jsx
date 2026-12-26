@@ -6,7 +6,7 @@ import { useAuthStore } from "@/store/Auth";
 import slugify from "@/utils/slugify";
 
 export default function Header() {
-  const { user } = useAuthStore();
+  const { user, session, hydrated } = useAuthStore();
 
   const navItems = [
     {
@@ -23,7 +23,7 @@ export default function Header() {
     },
   ];
 
-  if (user)
+  if (hydrated && session && user)
     navItems.push({
       name: "Profile",
       link: `/users/${user.$id}/${slugify(user.name)}`,

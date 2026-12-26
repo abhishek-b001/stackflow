@@ -170,3 +170,55 @@
     @apply font-sans;
   }
 }
+
+/* Restore list markers stripped by Tailwind v4 Preflight inside Markdown preview */
+.wmde-markdown ul {
+  list-style-type: disc;
+  padding-left: 2em;
+}
+.wmde-markdown ul ul {
+  list-style-type: circle;
+}
+.wmde-markdown ul ul ul {
+  list-style-type: square;
+}
+.wmde-markdown ol {
+  list-style-type: decimal;
+  padding-left: 2em;
+}
+.wmde-markdown ol ol {
+  list-style-type: lower-roman;
+}
+.wmde-markdown ol ol ol {
+  list-style-type: lower-alpha;
+}
+.wmde-markdown ul.contains-task-list,
+.wmde-markdown ul.no-list,
+.wmde-markdown ol.no-list {
+  list-style-type: none;
+}
+
+/* Ensure crisp text and caret visibility inside the Markdown editor in dark mode */
+[data-color-mode="dark"] .w-md-editor {
+  color: #e6edf3;
+  background-color: #0d1117;
+}
+[data-color-mode="dark"] .w-md-editor-text-input {
+  caret-color: #ffffff;
+}
+[data-color-mode="dark"] .w-md-editor-text-pre,
+[data-color-mode="dark"] .w-md-editor-text-pre > code {
+  color: #e6edf3;
+}
+[data-color-mode="dark"] .w-md-editor-text-pre .token.list,
+[data-color-mode="dark"] .w-md-editor-text-pre .token.punctuation {
+  color: #a5d6ff !important;
+}
+[data-color-mode="dark"] .w-md-editor-text-pre .token.title,
+[data-color-mode="dark"] .w-md-editor-text-pre .token.title.important {
+  color: #f0f6fc !important;
+}
+[data-color-mode="dark"] .w-md-editor-text-pre .token.content,
+[data-color-mode="dark"] .w-md-editor-text-pre .token.url {
+  color: #79c0ff !important;
+}

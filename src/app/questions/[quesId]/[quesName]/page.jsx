@@ -23,7 +23,10 @@ import DeleteQuestion from "./DeleteQuestion";
 import EditQuestion from "./EditQuestion";
 import { TracingBeam } from "@/components/ui/tracing-beam";
 
+const toPlain = (data) => JSON.parse(JSON.stringify(data));
+
 const Page = async ({ params }) => {
+  params = await params;
   const [question, answers, upvotes, downvotes, comments] = await Promise.all([
     tablesDB.getRow({
       databaseId: db,
@@ -185,8 +188,8 @@ const Page = async ({ params }) => {
               type="question"
               id={question.$id}
               className="w-full"
-              upvotes={upvotes}
-              downvotes={downvotes}
+              upvotes={toPlain(upvotes)}
+              downvotes={toPlain(downvotes)}
             />
             <EditQuestion
               questionId={question.$id}
@@ -205,12 +208,10 @@ const Page = async ({ params }) => {
             />
             <picture>
               <img
-                src={
-                  storage.getFilePreview({
-                    bucketId: questionAttachmentBucket,
-                    fileId: question.attachmentId,
-                  }).href
-                }
+                src={storage.getFileView({
+                  bucketId: questionAttachmentBucket,
+                  fileId: question.attachmentId,
+                })}
                 alt={question.title}
                 className="mt-3 rounded-lg"
               />
@@ -234,7 +235,7 @@ const Page = async ({ params }) => {
                       name: author.name,
                       width: 36,
                       height: 36,
-                    }).href
+                    })
                   }
                   alt={author.name}
                   className="rounded-lg"
@@ -253,7 +254,7 @@ const Page = async ({ params }) => {
               </div>
             </div>
             <Comments
-              comments={comments}
+              comments={toPlain(comments)}
               className="mt-4"
               type="question"
               typeId={question.$id}
@@ -261,7 +262,7 @@ const Page = async ({ params }) => {
             <hr className="my-4 border-white/40" />
           </div>
         </div>
-        <Answers answers={answers} questionId={question.$id} />
+        <Answers answers={toPlain(answers)} questionId={question.$id} />
       </div>
     </TracingBeam>
   );

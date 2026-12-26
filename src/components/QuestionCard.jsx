@@ -34,7 +34,7 @@ const QuestionCard = ({ ques }) => (
                   name: ques.author.name,
                   width: 24,
                   height: 24,
-                }).href
+                })
               }
               alt={ques.author.name}
               className="rounded-lg"

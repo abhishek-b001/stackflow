@@ -22,10 +22,11 @@ const Notification = ({ user }) => {
       <div className="flex flex-row items-center gap-3">
         <picture>
           <img
-            src={
-              avatars.getInitials({ name: user.name, width: 40, height: 40 })
-                .href
-            }
+            src={avatars.getInitials({
+              name: user.name,
+              width: 40,
+              height: 40,
+            })}
             alt={user.name}
             className="rounded-2xl"
           />

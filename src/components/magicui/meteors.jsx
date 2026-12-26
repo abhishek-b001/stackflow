@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react"
+import React, { useMemo } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -12,19 +12,15 @@ export const Meteors = ({
   angle = 215,
   className
 }) => {
-  const [meteorStyles, setMeteorStyles] = useState([])
-
-  useEffect(() => {
-    const styles = [...new Array(number)].map(() => ({
+  const meteorStyles = useMemo(() => {
+    return [...new Array(number)].map((_, index) => ({
       "--angle": -angle + "deg",
       top: "-5%",
-      left: `calc(0% + ${Math.floor(Math.random() * window.innerWidth)}px)`,
-      animationDelay: Math.random() * (maxDelay - minDelay) + minDelay + "s",
+      left: `${(index * 37) % 100}%`,
+      animationDelay: (((index * 53) % 100) / 100) * (maxDelay - minDelay) + minDelay + "s",
       animationDuration:
-        Math.floor(Math.random() * (maxDuration - minDuration) + minDuration) +
-        "s",
+        Math.floor(((index * 67) % 100) / 100 * (maxDuration - minDuration) + minDuration) + "s",
     }))
-    setMeteorStyles(styles)
   }, [number, minDelay, maxDelay, minDuration, maxDuration, angle])
 
   return (

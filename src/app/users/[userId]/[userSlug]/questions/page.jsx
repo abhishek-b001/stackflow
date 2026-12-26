@@ -11,6 +11,8 @@ import { Query } from "node-appwrite";
 import React from "react";
 
 const Page = async ({ params, searchParams }) => {
+  params = await params;
+  searchParams = await searchParams;
   searchParams.page ||= "1";
 
   const queries = [

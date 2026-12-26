@@ -7,6 +7,7 @@ import Navbar from "./Navbar";
 import { IconClockFilled, IconUserFilled } from "@tabler/icons-react";
 
 const Layout = async ({ children, params }) => {
+  params = await params;
   const user = await users.get({ userId: params.userId });
 
   return (
@@ -20,7 +21,7 @@ const Layout = async ({ children, params }) => {
                   name: user.name,
                   width: 200,
                   height: 200,
-                }).href
+                })
               }
               alt={user.name}
               className="h-full w-full rounded-xl object-cover"
@@ -49,7 +50,7 @@ const Layout = async ({ children, params }) => {
       </div>
       <div className="flex flex-col gap-4 sm:flex-row">
         <Navbar />
-        <div className="w-full">{children}</div>
+        <div className="min-w-0 w-full flex-1">{children}</div>
       </div>
     </div>
   );

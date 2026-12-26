@@ -20,13 +20,13 @@ export default async function HeroSection() {
   return (
     <HeroParallax
       header={<HeroSectionHeader />}
-      products={questions.documents.map((q) => ({
+      products={questions.rows.map((q) => ({
         title: q.title,
         link: `/questions/${q.$id}/${slugify(q.title)}`,
-        thumbnail: storage.getFilePreview({
+        thumbnail: storage.getFileView({
           bucketId: questionAttachmentBucket,
           fileId: q.attachmentId,
-        }).href,
+        }),
       }))}
     />
   );

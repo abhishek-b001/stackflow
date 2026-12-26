@@ -79,3 +79,5 @@ export const ShimmerButton = React.forwardRef((
 })
 
 ShimmerButton.displayName = "ShimmerButton"
+
+export default ShimmerButton

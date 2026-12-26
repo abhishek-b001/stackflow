@@ -7,16 +7,19 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 const EditQues = ({ question }) => {
-  const { user } = useAuthStore();
+  const { user, hydrated } = useAuthStore();
   const router = useRouter();
 
   useEffect(() => {
-    if (question.authorId !== user?.$id) {
+    if (!hydrated) return;
+    if (!user) {
+      router.push("/login");
+    } else if (question.authorId !== user.$id) {
       router.push(`/questions/${question.$id}/${slugify(question.title)}`);
     }
-  }, [user, router, question]);
+  }, [hydrated, user, router, question]);
 
-  if (user?.$id !== question.authorId) return null;
+  if (!hydrated || user?.$id !== question.authorId) return null;
 
   return (
     <div className="block pb-20 pt-32">
