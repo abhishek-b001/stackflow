@@ -12,13 +12,13 @@ export default function Header() {
     {
       name: "Home",
       link: "/",
-      icon: <IconHome className="h-4 w-4 text-neutral-500 dark:text-white" />,
+      icon: <IconHome className="h-4 w-4 text-slate-500" />,
     },
     {
       name: "Questions",
       link: "/questions",
       icon: (
-        <IconWorldQuestion className="h-4 w-4 text-neutral-500 dark:text-white" />
+        <IconWorldQuestion className="h-4 w-4 text-slate-500" />
       ),
     },
   ];
@@ -28,7 +28,7 @@ export default function Header() {
       name: "Profile",
       link: `/users/${user.$id}/${slugify(user.name)}`,
       icon: (
-        <IconMessage className="h-4 w-4 text-neutral-500 dark:text-white" />
+        <IconMessage className="h-4 w-4 text-slate-500" />
       ),
     });
 

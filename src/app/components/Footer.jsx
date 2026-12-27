@@ -25,28 +25,37 @@ const Footer = () => {
       href: "/questions",
     },
   ];
+
   return (
-    <footer className="relative block overflow-hidden border-t border-solid border-white/30 py-20">
-      <div className="container mx-auto px-4">
+    <footer className="relative block overflow-hidden border-t border-gray-200 bg-white text-gray-800 py-20">
+      <div className="container relative z-10 mx-auto px-4">
         <ul className="flex flex-wrap items-center justify-center gap-3">
           {items.map((item) => (
             <li key={item.href}>
-              <Link href={item.href}>{item.title}</Link>
+              <Link
+                href={item.href}
+                className="text-gray-700 hover:text-black transition-colors"
+              >
+                {item.title}
+              </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-4 text-center">
+
+        <div className="mt-4 text-center text-gray-500">
           &copy; {new Date().getFullYear()} Riverpod
         </div>
       </div>
+
       <AnimatedGridPattern
-        numSquares={30}
+        numSquares={20}
         maxOpacity={0.4}
         duration={3}
         repeatDelay={1}
         className={cn(
           "[mask-image:radial-gradient(3000px_circle_at_center,white,transparent)]",
           "inset-y-[-50%] h-[200%] skew-y-6",
+          "fill-gray-400/20 stroke-gray-400/20",
         )}
       />
     </footer>

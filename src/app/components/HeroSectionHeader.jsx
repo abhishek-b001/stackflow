@@ -49,24 +49,35 @@ const HeroSectionHeader = () => {
         className="fixed inset-0 h-full w-full"
         quantity={500}
         ease={100}
-        color="#ffffff"
+        color="#2563EB"
         refresh
       />
       <div className="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="flex items-center justify-center">
           <div className="space-y-4 text-center">
-            <h1 className="pointer-events-none z-10 whitespace-pre-wrap bg-gradient-to-b from-[#ffd319] via-[#ff2975] to-[#8c1eff] bg-clip-text text-center text-7xl font-bold leading-none tracking-tighter text-transparent">
-              RiverFlow
+            <h1 className="pointer-events-none z-10 whitespace-pre-wrap bg-gradient-to-r from-[#040874] via-[#3136b3] to-[#040874] bg-clip-text text-center text-7xl font-bold leading-none tracking-tighter text-transparent">
+              StackFlow
             </h1>
-            <p className="text-center text-xl font-bold leading-none tracking-tighter">
-              Ask questions, share knowledge, and collaborate with developers
-              worldwide. Join our community and enhance your coding skills!
+            <p className="text-center text-xl font-serif leading-none tracking-tighter text-slate-700">
+              Having a question in mind? Ask here, and get answers from the
+              community.
             </p>
+
+            <div className="flex justify-center text-slate-700">
+              <p className="rounded-2xl border border-blue-100 bg-white/80 p-2 text-center text-[12px] tracking-wide shadow-lg shadow-pink-500/25 backdrop-blur-sm sm:text-[14px]">
+                A StackOverflow Clone{" "}
+                <span className="italic font-bold">built with love.</span>
+              </p>
+            </div>
+
             <div className="flex items-center justify-center gap-4">
               {session ? (
                 <Link href="/questions/ask">
-                  <ShimmerButton className="shadow-2xl">
-                    <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+                  <ShimmerButton
+                    background="rgba(37, 99, 235, 1)"
+                    className="!bg-blue-600 shadow-xl shadow-blue-500/25"
+                  >
+                    <span className="whitespace-pre-wrap text-center text-[16px] font-medium leading-none tracking-tight text-white lg:text-lg">
                       Ask a question
                     </span>
                   </ShimmerButton>
@@ -74,15 +85,18 @@ const HeroSectionHeader = () => {
               ) : (
                 <>
                   <Link href="/register">
-                    <ShimmerButton className="shadow-2xl">
-                      <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
+                    <ShimmerButton
+                      background="rgba(37, 99, 235, 1)"
+                      className="shadow-xl bg-[#2563EB]! shadow-blue-500/25"
+                    >
+                      <span className="whitespace-pre-wrap text-center text-[16px] font-medium leading-none tracking-tight text-white lg:text-lg">
                         Sign up
                       </span>
                     </ShimmerButton>
                   </Link>
                   <Link
                     href="/login"
-                    className="relative rounded-full border border-neutral-200 px-8 py-3 font-medium text-black dark:border-white/[0.2] dark:text-white"
+                    className="relative rounded-full border border-slate-300 px-8 py-2.5 font-medium text-slate-700 transition-colors hover:bg-white/80"
                   >
                     <span>Login</span>
                     <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />

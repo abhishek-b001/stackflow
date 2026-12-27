@@ -14,14 +14,14 @@ export const FloatingNav = ({ navItems, className }) => {
         className,
       )}
     >
-      <div className="flex items-center justify-center gap-2 rounded-full border border-white/10 bg-black/70 px-2 py-1.5 shadow-lg shadow-black/20 backdrop-blur-md">
+      <div className="flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-2 py-1.5 shadow-lg shadow-slate-900/10 backdrop-blur-md">
         {/* Nav items container */}
         <div className="flex items-center gap-1">
           {navItems.map((navItem, idx) => (
             <Link
               key={`link-${idx}`}
               href={navItem.link}
-              className="relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium !text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700"
             >
               <span className="block sm:hidden">{navItem.icon}</span>
               <span className="hidden sm:block">{navItem.name}</span>
@@ -30,20 +30,20 @@ export const FloatingNav = ({ navItems, className }) => {
         </div>
 
         {/* Divider */}
-        <div className="h-5 w-px bg-white/10" />
+        <div className="h-5 w-px bg-slate-200" />
 
         {/* CTA Button */}
         {hydrated && session ? (
           <button
             onClick={logout}
-            className="relative rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-all hover:bg-neutral-100 hover:shadow-lg hover:shadow-white/20"
+            className="relative rounded-full !bg-blue-600 px-4 py-2 text-sm font-medium !text-white transition-all hover:!bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20"
           >
             <span>Logout</span>
           </button>
         ) : (
           <Link
             href="/login"
-            className="relative rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-all hover:bg-neutral-100 hover:shadow-lg hover:shadow-white/20"
+            className="relative rounded-full !bg-blue-600 px-4 py-2 text-sm font-medium !text-white transition-all hover:!bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20"
           >
             <span>Login</span>
           </Link>

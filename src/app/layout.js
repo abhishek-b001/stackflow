@@ -15,7 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "RiverFlow",
-  description: "Ask questions, share knowledge, and collaborate with developers",
+  description:
+    "Ask questions, share knowledge, and collaborate with developers",
 };
 
 export default function RootLayout({ children }) {
