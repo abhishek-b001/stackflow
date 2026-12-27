@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# StackFlow
 
-## Getting Started
+A developer Q&A community to ask questions, share answers, comment, vote, and build reputation.
 
-First, run the development server:
+## Project details
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Tech stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Next.js 16 App Router, React 19, Tailwind CSS 4
+- Appwrite (client and server SDKs), Zustand
+- React Markdown Editor, Motion, Tabler Icons, Magic UI components
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Appwrite data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Database: `main-stackflow` (TablesDB)
 
-## Learn More
+| Table | Main fields |
+| --- | --- |
+| `questions` | title, content, authorId, tags, attachmentId |
+| `answers` | content, questionId, authorId |
+| `comments` | content, type (`question` or `answer`), typeId, authorId |
+| `votes` | type, typeId, voteStatus, votedById |
 
-To learn more about Next.js, take a look at the following resources:
+Appwrite Users stores account details and reputation in user preferences. Question images are stored in the `question-attachment` Storage bucket.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Appwrite features used
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Email/password accounts, sessions, persisted client auth state, and JWT creation
+- TablesDB CRUD, table permissions, search/filter queries, sorting, and pagination
+- Storage file upload, replacement, deletion, and image viewing
+- User preferences to track reputation; avatars for profile initials
 
-## Deploy on Vercel
+### User flow
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Register or log in → browse, search, or filter questions → ask with Markdown, tags, and an image (required when creating) → answer and comment → upvote or downvote posts. Contributions and votes update author reputation, shown on profile pages.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Routes and API
+
+- `/`, `/about`, `/privacy-policy`, `/terms-of-service`
+- `/login`, `/register`
+- `/questions` (search, tag filter, pagination), `/questions/ask`
+- `/questions/[quesId]/[quesName]` and `/questions/[quesId]/[quesName]/edit`
+- `/users/[userId]/[userSlug]` with `/questions`, `/answers`, `/votes`, and `/edit` subroutes
+- `POST` and `DELETE /api/answer` create and delete answers; `POST /api/vote` toggles a vote. Questions, comments, and attachments use Appwrite SDKs directly.
+
+### Screenshots
+
+| Home | Questions | Sign in |
+| --- | --- | --- |
+| <img src="./docs/screenshots/home.png" width="360" alt="StackFlow home page"> | <img src="./docs/screenshots/questions.png" width="360" alt="Questions list"> | <img src="./docs/screenshots/login.png" width="360" alt="Sign-in page"> |
+
+| Profile | Ask a question |
+| --- | --- |
+| <img src="./docs/screenshots/profile.png" width="360" alt="Profile summary"> | <img src="./docs/screenshots/askQuestion.png" width="360" alt="Ask a public question form"> |
+
+## Clone and run
+
+1. Install dependencies: `npm install`
+2. Create `.env` with the Appwrite endpoint and project ID for client and server, plus the server API key. Variable names are in `src/models/client/config.js` and `src/models/server/config.js`.
+3. Start the app: `npm run dev`, then open [http://localhost:3000](http://localhost:3000).
+
+Run `npm run lint` to check the code.
