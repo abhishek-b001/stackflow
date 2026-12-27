@@ -1,125 +1,120 @@
 "use client";
-import React, { useEffect, useMemo, useRef, useState } from "react"
-import { Pause, Play } from "lucide-react"
-import { renderToString } from "react-dom/server"
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { renderToString } from "react-dom/server";
 
-import { Button } from "@/components/magicui/button"
+import { Button } from "@/components/magicui/button";
 
 function easeOutCubic(t) {
-  return 1 - Math.pow(1 - t, 3)
+  return 1 - Math.pow(1 - t, 3);
 }
 
-export function IconCloud({
-  icons,
-  images,
-  iconSlugs,
-  showControl = true
-}) {
+export function IconCloud({ icons, images, iconSlugs, showControl = true }) {
   const resolvedImages = useMemo(() => {
-    if (images) return images
+    if (images) return images;
     if (iconSlugs?.length) {
-      return iconSlugs.map((slug) => `https://cdn.simpleicons.org/${slug}`)
+      return iconSlugs.map((slug) => `https://cdn.simpleicons.org/${slug}`);
     }
-    return undefined
-  }, [images, iconSlugs])
-  const canvasRef = useRef(null)
-  const [isDragging, setIsDragging] = useState(false)
+    return undefined;
+  }, [images, iconSlugs]);
+  const canvasRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [isPaused, setIsPaused] = useState(
     () =>
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-  const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 })
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
-  const [targetRotation, setTargetRotation] = useState(null)
-  const animationFrameRef = useRef(0)
-  const rotationRef = useRef({ x: 0, y: 0 })
-  const iconCanvasesRef = useRef([])
-  const imagesLoadedRef = useRef([])
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [lastMousePos, setLastMousePos] = useState({ x: 0, y: 0 });
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [targetRotation, setTargetRotation] = useState(null);
+  const animationFrameRef = useRef(0);
+  const rotationRef = useRef({ x: 0, y: 0 });
+  const iconCanvasesRef = useRef([]);
+  const imagesLoadedRef = useRef([]);
 
   // Pause animation if user prefers reduced motion
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const handleChange = (e) => {
-      setIsPaused(e.matches)
-    }
+      setIsPaused(e.matches);
+    };
 
-    mediaQuery.addEventListener("change", handleChange)
-    return () => mediaQuery.removeEventListener("change", handleChange)
-  }, [])
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
 
   // Create icon canvases once when icons/images change
   useEffect(() => {
-    if (!icons && !resolvedImages) return
+    if (!icons && !resolvedImages) return;
 
-    const items = icons ?? resolvedImages ?? []
-    imagesLoadedRef.current = new Array(items.length).fill(false)
+    const items = icons ?? resolvedImages ?? [];
+    imagesLoadedRef.current = new Array(items.length).fill(false);
 
     const newIconCanvases = items.map((item, index) => {
-      const offscreen = document.createElement("canvas")
-      offscreen.width = 52
-      offscreen.height = 52
-      const offCtx = offscreen.getContext("2d")
+      const offscreen = document.createElement("canvas");
+      offscreen.width = 52;
+      offscreen.height = 52;
+      const offCtx = offscreen.getContext("2d");
 
       if (offCtx) {
         if (resolvedImages) {
           // Handle image URLs directly
-          const img = new Image()
-          img.crossOrigin = "anonymous"
-          img.src = items[index]
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.src = items[index];
           img.onload = () => {
-            offCtx.clearRect(0, 0, offscreen.width, offscreen.height)
+            offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
 
             // Create circular clipping path
-            offCtx.beginPath()
-            offCtx.arc(26, 26, 26, 0, Math.PI * 2)
-            offCtx.closePath()
-            offCtx.clip()
+            offCtx.beginPath();
+            offCtx.arc(26, 26, 26, 0, Math.PI * 2);
+            offCtx.closePath();
+            offCtx.clip();
 
             // Draw the image
-            offCtx.drawImage(img, 0, 0, 52, 52)
+            offCtx.drawImage(img, 0, 0, 52, 52);
 
-            imagesLoadedRef.current[index] = true
-          }
+            imagesLoadedRef.current[index] = true;
+          };
           img.onerror = () => {
-            imagesLoadedRef.current[index] = true
-          }
+            imagesLoadedRef.current[index] = true;
+          };
         } else {
           // Handle SVG icons
-          offCtx.scale(0.52, 0.52)
-          const svgString = renderToString(item)
-          const img = new Image()
-          img.src = "data:image/svg+xml;base64," + btoa(svgString)
+          offCtx.scale(0.52, 0.52);
+          const svgString = renderToString(item);
+          const img = new Image();
+          img.src = "data:image/svg+xml;base64," + btoa(svgString);
           img.onload = () => {
-            offCtx.clearRect(0, 0, offscreen.width, offscreen.height)
-            offCtx.drawImage(img, 0, 0)
-            imagesLoadedRef.current[index] = true
-          }
+            offCtx.clearRect(0, 0, offscreen.width, offscreen.height);
+            offCtx.drawImage(img, 0, 0);
+            imagesLoadedRef.current[index] = true;
+          };
         }
       }
-      return offscreen
-    })
+      return offscreen;
+    });
 
-    iconCanvasesRef.current = newIconCanvases
-  }, [icons, resolvedImages])
+    iconCanvasesRef.current = newIconCanvases;
+  }, [icons, resolvedImages]);
 
   // Generate initial icon positions on a sphere
   const iconPositions = useMemo(() => {
-    const items = icons ?? resolvedImages ?? []
-    const newIcons = []
-    const numIcons = items.length || 20
+    const items = icons ?? resolvedImages ?? [];
+    const newIcons = [];
+    const numIcons = items.length || 20;
 
     // Fibonacci sphere parameters
-    const offset = 2 / numIcons
-    const increment = Math.PI * (3 - Math.sqrt(5))
+    const offset = 2 / numIcons;
+    const increment = Math.PI * (3 - Math.sqrt(5));
 
     for (let i = 0; i < numIcons; i++) {
-      const y = i * offset - 1 + offset / 2
-      const r = Math.sqrt(1 - y * y)
-      const phi = i * increment
+      const y = i * offset - 1 + offset / 2;
+      const r = Math.sqrt(1 - y * y);
+      const phi = i * increment;
 
-      const x = Math.cos(phi) * r
-      const z = Math.sin(phi) * r
+      const x = Math.cos(phi) * r;
+      const z = Math.sin(phi) * r;
 
       newIcons.push({
         x: x * 155,
@@ -128,54 +123,54 @@ export function IconCloud({
         scale: 1,
         opacity: 1,
         id: i,
-      })
+      });
     }
-    return newIcons
-  }, [icons, resolvedImages])
+    return newIcons;
+  }, [icons, resolvedImages]);
 
   // Handle mouse events
   const handleMouseDown = (e) => {
-    const rect = canvasRef.current?.getBoundingClientRect()
-    if (!rect || !canvasRef.current) return
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect || !canvasRef.current) return;
 
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-    const ctx = canvasRef.current.getContext("2d")
-    if (!ctx) return
+    const ctx = canvasRef.current.getContext("2d");
+    if (!ctx) return;
 
     iconPositions.forEach((icon) => {
-      const cosX = Math.cos(rotationRef.current.x)
-      const sinX = Math.sin(rotationRef.current.x)
-      const cosY = Math.cos(rotationRef.current.y)
-      const sinY = Math.sin(rotationRef.current.y)
+      const cosX = Math.cos(rotationRef.current.x);
+      const sinX = Math.sin(rotationRef.current.x);
+      const cosY = Math.cos(rotationRef.current.y);
+      const sinY = Math.sin(rotationRef.current.y);
 
-      const rotatedX = icon.x * cosY - icon.z * sinY
-      const rotatedZ = icon.x * sinY + icon.z * cosY
-      const rotatedY = icon.y * cosX + rotatedZ * sinX
+      const rotatedX = icon.x * cosY - icon.z * sinY;
+      const rotatedZ = icon.x * sinY + icon.z * cosY;
+      const rotatedY = icon.y * cosX + rotatedZ * sinX;
 
-      const screenX = canvasRef.current.width / 2 + rotatedX
-      const screenY = canvasRef.current.height / 2 + rotatedY
+      const screenX = canvasRef.current.width / 2 + rotatedX;
+      const screenY = canvasRef.current.height / 2 + rotatedY;
 
-      const scale = (rotatedZ + 310) / 465
-      const radius = 26 * scale
-      const dx = x - screenX
-      const dy = y - screenY
+      const scale = (rotatedZ + 310) / 465;
+      const radius = 26 * scale;
+      const dx = x - screenX;
+      const dy = y - screenY;
 
       if (dx * dx + dy * dy < radius * radius) {
         const targetX = -Math.atan2(
           icon.y,
-          Math.sqrt(icon.x * icon.x + icon.z * icon.z)
-        )
-        const targetY = Math.atan2(icon.x, icon.z)
+          Math.sqrt(icon.x * icon.x + icon.z * icon.z),
+        );
+        const targetY = Math.atan2(icon.x, icon.z);
 
-        const currentX = rotationRef.current.x
-        const currentY = rotationRef.current.y
+        const currentX = rotationRef.current.x;
+        const currentY = rotationRef.current.y;
         const distance = Math.sqrt(
-          Math.pow(targetX - currentX, 2) + Math.pow(targetY - currentY, 2)
-        )
+          Math.pow(targetX - currentX, 2) + Math.pow(targetY - currentY, 2),
+        );
 
-        const duration = Math.min(2000, Math.max(800, distance * 1000))
+        const duration = Math.min(2000, Math.max(800, distance * 1000));
 
         setTargetRotation({
           x: targetX,
@@ -185,60 +180,60 @@ export function IconCloud({
           distance,
           startTime: performance.now(),
           duration,
-        })
-        return
+        });
+        return;
       }
-    })
+    });
 
-    setIsDragging(true)
-    setLastMousePos({ x: e.clientX, y: e.clientY })
-  }
+    setIsDragging(true);
+    setLastMousePos({ x: e.clientX, y: e.clientY });
+  };
 
   const handleMouseMove = (e) => {
-    const rect = canvasRef.current?.getBoundingClientRect()
+    const rect = canvasRef.current?.getBoundingClientRect();
     if (rect) {
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
-      setMousePos({ x, y })
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      setMousePos({ x, y });
     }
 
     if (isDragging) {
-      const deltaX = e.clientX - lastMousePos.x
-      const deltaY = e.clientY - lastMousePos.y
+      const deltaX = e.clientX - lastMousePos.x;
+      const deltaY = e.clientY - lastMousePos.y;
 
       rotationRef.current = {
         x: rotationRef.current.x + deltaY * 0.002,
         y: rotationRef.current.y + deltaX * 0.002,
-      }
+      };
 
-      setLastMousePos({ x: e.clientX, y: e.clientY })
+      setLastMousePos({ x: e.clientX, y: e.clientY });
     }
-  }
+  };
 
   const handleMouseUp = () => {
-    setIsDragging(false)
-  }
+    setIsDragging(false);
+  };
 
   // Animation and rendering
   useEffect(() => {
-    const canvas = canvasRef.current
-    const ctx = canvas?.getContext("2d")
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
     if (canvas && ctx) {
       const animate = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        const centerX = canvas.width / 2
-        const centerY = canvas.height / 2
-        const maxDistance = Math.sqrt(centerX * centerX + centerY * centerY)
-        const dx = mousePos.x - centerX
-        const dy = mousePos.y - centerY
-        const distance = Math.sqrt(dx * dx + dy * dy)
-        const speed = 0.003 + (distance / maxDistance) * 0.01
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        const maxDistance = Math.sqrt(centerX * centerX + centerY * centerY);
+        const dx = mousePos.x - centerX;
+        const dy = mousePos.y - centerY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const speed = 0.003 + (distance / maxDistance) * 0.01;
 
         if (targetRotation) {
-          const elapsed = performance.now() - targetRotation.startTime
-          const progress = Math.min(1, elapsed / targetRotation.duration)
-          const easedProgress = easeOutCubic(progress)
+          const elapsed = performance.now() - targetRotation.startTime;
+          const progress = Math.min(1, elapsed / targetRotation.duration);
+          const easedProgress = easeOutCubic(progress);
 
           rotationRef.current = {
             x:
@@ -247,38 +242,38 @@ export function IconCloud({
             y:
               targetRotation.startY +
               (targetRotation.y - targetRotation.startY) * easedProgress,
-          }
+          };
 
           if (progress >= 1) {
-            setTargetRotation(null)
+            setTargetRotation(null);
           }
         } else if (!isDragging && !isPaused) {
           rotationRef.current = {
             x: rotationRef.current.x + (dy / canvas.height) * speed,
             y: rotationRef.current.y + (dx / canvas.width) * speed,
-          }
+          };
         }
 
         iconPositions.forEach((icon, index) => {
-          const cosX = Math.cos(rotationRef.current.x)
-          const sinX = Math.sin(rotationRef.current.x)
-          const cosY = Math.cos(rotationRef.current.y)
-          const sinY = Math.sin(rotationRef.current.y)
+          const cosX = Math.cos(rotationRef.current.x);
+          const sinX = Math.sin(rotationRef.current.x);
+          const cosY = Math.cos(rotationRef.current.y);
+          const sinY = Math.sin(rotationRef.current.y);
 
-          const rotatedX = icon.x * cosY - icon.z * sinY
-          const rotatedZ = icon.x * sinY + icon.z * cosY
-          const rotatedY = icon.y * cosX + rotatedZ * sinX
+          const rotatedX = icon.x * cosY - icon.z * sinY;
+          const rotatedZ = icon.x * sinY + icon.z * cosY;
+          const rotatedY = icon.y * cosX + rotatedZ * sinX;
 
-          const scale = (rotatedZ + 310) / 465
-          const opacity = Math.max(0.2, Math.min(1, (rotatedZ + 220) / 310))
+          const scale = (rotatedZ + 310) / 465;
+          const opacity = Math.max(0.2, Math.min(1, (rotatedZ + 220) / 310));
 
-          ctx.save()
+          ctx.save();
           ctx.translate(
             canvas.width / 2 + rotatedX,
-            canvas.height / 2 + rotatedY
-          )
-          ctx.scale(scale, scale)
-          ctx.globalAlpha = opacity
+            canvas.height / 2 + rotatedY,
+          );
+          ctx.scale(scale, scale);
+          ctx.globalAlpha = opacity;
 
           if (icons || resolvedImages) {
             // Only try to render icons/images if they exist
@@ -286,43 +281,46 @@ export function IconCloud({
               iconCanvasesRef.current[index] &&
               imagesLoadedRef.current[index]
             ) {
-              ctx.drawImage(iconCanvasesRef.current[index], -26, -26, 52, 52)
+              ctx.drawImage(iconCanvasesRef.current[index], -26, -26, 52, 52);
             }
           } else {
             // Show numbered circles if no icons/images are provided
-            ctx.beginPath()
-            ctx.arc(0, 0, 26, 0, Math.PI * 2)
-            ctx.fillStyle = "#4444ff"
-            ctx.fill()
-            ctx.fillStyle = "white"
-            ctx.textAlign = "center"
-            ctx.textBaseline = "middle"
-            ctx.font = "16px Arial"
-            ctx.fillText(`${icon.id + 1}`, 0, 0)
+            ctx.beginPath();
+            ctx.arc(0, 0, 26, 0, Math.PI * 2);
+            ctx.fillStyle = "#4444ff";
+            ctx.fill();
+            ctx.fillStyle = "white";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.font = "16px Arial";
+            ctx.fillText(`${icon.id + 1}`, 0, 0);
           }
 
-          ctx.restore()
-        })
+          ctx.restore();
+        });
 
         const hasPendingAssets =
           Boolean(icons || resolvedImages) &&
-          !imagesLoadedRef.current.every((loaded) => loaded)
+          !imagesLoadedRef.current.every((loaded) => loaded);
         const shouldContinue =
-          !isPaused || isDragging || targetRotation !== null || hasPendingAssets
+          !isPaused ||
+          isDragging ||
+          targetRotation !== null ||
+          hasPendingAssets;
 
         if (shouldContinue) {
-          animationFrameRef.current = requestAnimationFrame(animate)
+          animationFrameRef.current = requestAnimationFrame(animate);
         }
-      }
+      };
 
-      animate()
+      animate();
     }
 
     return () => {
       if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current)
+        cancelAnimationFrame(animationFrameRef.current);
       }
-    }
+    };
   }, [
     icons,
     resolvedImages,
@@ -331,14 +329,14 @@ export function IconCloud({
     isPaused,
     mousePos,
     targetRotation,
-  ])
+  ]);
 
   return (
     <div className="relative inline-block">
       <canvas
         ref={canvasRef}
-        width={500}
-        height={500}
+        width={600}
+        height={600}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
@@ -359,7 +357,7 @@ export function IconCloud({
         </Button>
       )}
     </div>
-  )
+  );
 }
 
-export default IconCloud
+export default IconCloud;

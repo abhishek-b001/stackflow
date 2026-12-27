@@ -52,7 +52,7 @@ const HeroSectionHeader = () => {
         color="#2563EB"
         refresh
       />
-      <div className="relative z-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-2">
         <div className="flex items-center justify-center">
           <div className="space-y-4 text-center">
             <h1 className="pointer-events-none z-10 whitespace-pre-wrap bg-gradient-to-r from-[#040874] via-[#3136b3] to-[#040874] bg-clip-text text-center text-7xl font-bold leading-none tracking-tighter text-transparent">
@@ -107,7 +107,7 @@ const HeroSectionHeader = () => {
           </div>
         </div>
         <div className="flex items-center justify-center">
-          <div className="relative flex max-w-[36rem] items-center justify-center overflow-hidden">
+          <div className="relative flex max-w-[42rem] items-center justify-center overflow-hidden">
             <IconCloud iconSlugs={slugs} showControl={false} />
           </div>
         </div>

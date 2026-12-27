@@ -17,9 +17,7 @@ export default function Header() {
     {
       name: "Questions",
       link: "/questions",
-      icon: (
-        <IconWorldQuestion className="h-4 w-4 text-slate-500" />
-      ),
+      icon: <IconWorldQuestion className="h-4 w-4 text-slate-500" />,
     },
   ];
 
@@ -27,9 +25,7 @@ export default function Header() {
     navItems.push({
       name: "Profile",
       link: `/users/${user.$id}/${slugify(user.name)}`,
-      icon: (
-        <IconMessage className="h-4 w-4 text-slate-500" />
-      ),
+      icon: <IconMessage className="h-4 w-4 text-slate-500" />,
     });
 
   return (
