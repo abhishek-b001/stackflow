@@ -16,14 +16,12 @@ const Layout = async ({ children, params }) => {
         <div className="w-40 shrink-0">
           <picture className="block w-full">
             <img
-              src={
-                avatars.getInitials({
-                  name: user.name,
-                  width: 200,
-                  height: 200,
-                  background: "2563EB",
-                })
-              }
+              src={avatars.getInitials({
+                name: user.name,
+                width: 200,
+                height: 200,
+                background: "2563EB",
+              })}
               alt={user.name}
               className="h-full w-full rounded-xl border border-blue-100 object-cover shadow-lg shadow-blue-900/10"
             />
@@ -42,9 +40,6 @@ const Layout = async ({ children, params }) => {
                 <IconClockFilled className="w-4 shrink-0" /> Last activity&nbsp;
                 {convertDateToRelativeTime(new Date(user.$updatedAt))}
               </p>
-            </div>
-            <div className="shrink-0">
-              <EditButton />
             </div>
           </div>
         </div>

@@ -43,7 +43,7 @@ const Footer = () => {
         </ul>
 
         <div className="mt-4 text-center text-slate-500">
-          &copy; {new Date().getFullYear()} Riverpod
+          &copy; {new Date().getFullYear()} stackflow
         </div>
       </div>
 
