@@ -60,29 +60,18 @@ export default function Login() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-none border border-solid border-white/30 bg-white p-4 shadow-input dark:bg-black md:rounded-2xl md:p-8">
-      <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">
-        Login to Riverflow
-      </h2>
-      <p className="mt-2 max-w-sm text-sm text-neutral-600 dark:text-neutral-300">
-        Login to riverflow
-        <br /> If you don&apos;t have an account,{" "}
-        <Link href="/register" className="text-orange-500 hover:underline">
-          register
-        </Link>{" "}
-        with riverflow
-      </p>
+    <div className="mx-auto w-full max-w-md rounded-none border border-blue-100 bg-white/95 p-4 shadow-xl shadow-slate-900/10 backdrop-blur-xl md:rounded-2xl md:p-8">
+      <h2 className="text-2xl font-bold text-slate-900">Login to Stackflow</h2>
+      <p className="mt-2 max-w-sm text-sm text-slate-600">Login to stackflow</p>
 
       {error && (
-        <p className="mt-8 text-center text-sm text-red-500 dark:text-red-400">
-          {error}
-        </p>
+        <p className="mt-8 text-center text-sm text-red-600">{error}</p>
       )}
       <form className="my-8" onSubmit={handleSubmit}>
         <LabelInputContainer className="mb-4">
           <Label htmlFor="email">Email Address</Label>
           <Input
-            className="text-black dark:text-white"
+            className="border-slate-200 bg-white text-slate-900 placeholder:text-slate-400"
             id="email"
             name="email"
             placeholder="projectmayhem@fc.com"
@@ -92,7 +81,7 @@ export default function Login() {
         <LabelInputContainer className="mb-4">
           <Label htmlFor="password">Password</Label>
           <Input
-            className="text-black dark:text-white"
+            className="border-slate-200 bg-white text-slate-900 placeholder:text-slate-400"
             id="password"
             name="password"
             placeholder="••••••••"
@@ -101,7 +90,7 @@ export default function Login() {
         </LabelInputContainer>
 
         <button
-          className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-br from-black to-neutral-600 font-medium text-white shadow-[0px_1px_0px_0px_#ffffff40_inset,0px_-1px_0px_0px_#ffffff40_inset] dark:bg-zinc-800 dark:from-zinc-900 dark:to-zinc-900 dark:shadow-[0px_1px_0px_0px_var(--zinc-800)_inset,0px_-1px_0px_0px_var(--zinc-800)_inset]"
+          className="group/btn relative block h-10 w-full rounded-md bg-gradient-to-r from-blue-600 to-indigo-600 font-medium text-white shadow-md shadow-blue-600/20 transition hover:from-blue-700 hover:to-indigo-700"
           type="submit"
           disabled={isLoading}
         >
@@ -109,33 +98,19 @@ export default function Login() {
           <BottomGradient />
         </button>
 
-        <div className="my-8 h-[1px] w-full bg-gradient-to-r from-transparent via-neutral-300 to-transparent dark:via-neutral-700" />
-
-        <div className="flex flex-col space-y-4">
-          <button
-            className="group/btn relative flex h-10 w-full items-center justify-start space-x-2 rounded-md bg-gray-50 px-4 font-medium text-black shadow-input dark:bg-zinc-900 dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"
-            type="button"
-            disabled={isLoading}
-          >
-            <IconBrandGoogle className="h-4 w-4 text-neutral-800 dark:text-neutral-300" />
-            <span className="text-sm text-neutral-700 dark:text-neutral-300">
-              Google
-            </span>
-            <BottomGradient />
-          </button>
-          <button
-            className="group/btn relative flex h-10 w-full items-center justify-start space-x-2 rounded-md bg-gray-50 px-4 font-medium text-black shadow-input dark:bg-zinc-900 dark:shadow-[0px_0px_1px_1px_var(--neutral-800)]"
-            type="button"
-            disabled={isLoading}
-          >
-            <IconBrandGithub className="h-4 w-4 text-neutral-800 dark:text-neutral-300" />
-            <span className="text-sm text-neutral-700 dark:text-neutral-300">
-              GitHub
-            </span>
-            <BottomGradient />
-          </button>
-        </div>
+        <div className="my-8 h-px w-full bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
       </form>
+
+      <p className="mt-2 max-w-sm text-sm text-slate-600">
+        Don&apos;t have an account?{" "}
+        <Link
+          href="/register"
+          className="font-medium text-blue-700 hover:underline"
+        >
+          Register
+        </Link>{" "}
+        with stackflow
+      </p>
     </div>
   );
 }

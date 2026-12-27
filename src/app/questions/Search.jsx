@@ -31,8 +31,9 @@ const Search = () => {
         placeholder="Search questions"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
+        className="w-full rounded-lg border-none bg-white/95 px-4 py-5 text-slate-900  shadow-slate-900/10 backdrop-blur-xl focus:outline-none focus:ring-0 shadow-[0_0_15px_rgba(0,0,0,0.15)]"
       />
-      <button className="shrink-0 rounded bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600">
+      <button className="shrink-0 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-blue-700">
         Search
       </button>
     </form>

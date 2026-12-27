@@ -33,8 +33,8 @@ const Navbar = () => {
                 <li key={item.name}>
                     <Link
                         href={item.href}
-                        className={`block w-full rounded-full px-3 py-0.5 duration-200 ${
-                            pathname === item.href ? "bg-white/20" : "hover:bg-white/20"
+                        className={`block w-full rounded-full px-3 py-1.5 text-sm font-medium text-slate-600 duration-200 ${
+                            pathname === item.href ? "bg-blue-100 text-blue-800" : "hover:bg-blue-50 hover:text-blue-700"
                         }`}
                     >
                         {item.name}

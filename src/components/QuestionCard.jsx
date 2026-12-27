@@ -4,7 +4,7 @@ import slugify from "@/utils/slugify";
 import convertDateToRelativeTime from "@/utils/relativeTime";
 
 const QuestionCard = ({ ques }) => (
-  <div className="relative flex flex-col gap-4 overflow-hidden rounded-xl border border-white/20 bg-white/5 p-4 duration-200 hover:bg-white/10 sm:flex-row">
+  <div className="relative flex flex-col gap-4 overflow-hidden rounded-xl border border-blue-100 bg-white/85 p-4 shadow-sm shadow-slate-900/5 duration-200 hover:border-blue-200 hover:bg-white sm:flex-row">
     <div className="relative shrink-0 text-sm sm:text-right">
       <p>{ques.totalVotes} votes</p>
       <p>{ques.totalAnswers} answers</p>
@@ -12,7 +12,7 @@ const QuestionCard = ({ ques }) => (
     <div className="relative w-full">
       <Link
         href={`/questions/${ques.$id}/${slugify(ques.title)}`}
-        className="text-orange-500 duration-200 hover:text-orange-600"
+        className="font-medium text-blue-700 duration-200 hover:text-blue-800"
       >
         <h2 className="text-xl">{ques.title}</h2>
       </Link>
@@ -21,7 +21,7 @@ const QuestionCard = ({ ques }) => (
           <Link
             key={tag}
             href={`/questions?tag=${tag}`}
-            className="inline-block rounded-lg bg-white/10 px-2 py-0.5 duration-200 hover:bg-white/20"
+            className="inline-block rounded-lg bg-blue-50 px-2 py-0.5 text-blue-700 duration-200 hover:bg-blue-100"
           >
             #{tag}
           </Link>
@@ -42,7 +42,7 @@ const QuestionCard = ({ ques }) => (
           </picture>
           <Link
             href={`/users/${ques.author.$id}/${slugify(ques.author.name)}`}
-            className="text-orange-500 hover:text-orange-600"
+            className="text-blue-700 hover:text-blue-800"
           >
             {ques.author.name}
           </Link>

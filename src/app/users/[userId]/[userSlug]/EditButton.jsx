@@ -14,7 +14,7 @@ const EditButton = () => {
   return (
     <Link
       href={`/users/${userId}/${userSlug}/edit`}
-      className="relative rounded-full border border-neutral-200 px-4 py-2 text-sm font-medium text-black dark:border-white/[0.2] dark:text-white"
+      className="relative rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50"
     >
       <span>Edit</span>
       <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 bg-gradient-to-r from-transparent via-blue-500 to-transparent" />

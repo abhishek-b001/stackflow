@@ -80,7 +80,7 @@ const Page = async ({ params, searchParams }) => {
             <Link
               href={`/users/${params.userId}/${params.userSlug}/votes`}
               className={`block w-full rounded-full px-3 py-0.5 duration-200 ${
-                !searchParams.voteStatus ? "bg-white/20" : "hover:bg-white/20"
+              !searchParams.voteStatus ? "bg-blue-100 text-blue-800" : "text-slate-600 hover:bg-blue-50"
               }`}
             >
               All
@@ -91,8 +91,8 @@ const Page = async ({ params, searchParams }) => {
               href={`/users/${params.userId}/${params.userSlug}/votes?voteStatus=upvoted`}
               className={`block w-full rounded-full px-3 py-0.5 duration-200 ${
                 searchParams?.voteStatus === "upvoted"
-                  ? "bg-white/20"
-                  : "hover:bg-white/20"
+                ? "bg-blue-100 text-blue-800"
+                : "text-slate-600 hover:bg-blue-50"
               }`}
             >
               Upvotes
@@ -103,8 +103,8 @@ const Page = async ({ params, searchParams }) => {
               href={`/users/${params.userId}/${params.userSlug}/votes?voteStatus=downvoted`}
               className={`block w-full rounded-full px-3 py-0.5 duration-200 ${
                 searchParams?.voteStatus === "downvoted"
-                  ? "bg-white/20"
-                  : "hover:bg-white/20"
+                ? "bg-blue-100 text-blue-800"
+                : "text-slate-600 hover:bg-blue-50"
               }`}
             >
               Downvotes
@@ -116,14 +116,14 @@ const Page = async ({ params, searchParams }) => {
         {votes.rows.map((vote) => (
           <div
             key={vote.$id}
-            className="rounded-xl border border-white/40 p-4 duration-200 hover:bg-white/10"
+            className="rounded-xl border border-blue-100 bg-white/85 p-4 shadow-sm duration-200 hover:bg-white"
           >
             <div className="flex">
               <p className="mr-4 shrink-0">{vote.voteStatus}</p>
               <p>
                 <Link
                   href={`/questions/${vote.question.$id}/${slugify(vote.question.title)}`}
-                  className="text-orange-500 hover:text-orange-600"
+                  className="text-blue-700 hover:text-blue-800"
                 >
                   {vote.question.title}
                 </Link>

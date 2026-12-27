@@ -80,7 +80,10 @@ const Page = async ({ searchParams }) => {
       <div className="mb-10 flex items-center justify-between">
         <h1 className="text-3xl font-bold">All Questions</h1>
         <Link href="/questions/ask">
-          <ShimmerButton className="shadow-2xl">
+          <ShimmerButton
+            background="rgba(37, 99, 235, 1)"
+            className="shadow-xl shadow-blue-500/20"
+          >
             <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
               Ask a question
             </span>

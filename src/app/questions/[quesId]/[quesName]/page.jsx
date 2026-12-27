@@ -158,7 +158,7 @@ const Page = async ({ params }) => {
         className="fixed inset-0 h-full w-full"
         quantity={500}
         ease={100}
-        color="#ffffff"
+        color="#93c5fd"
         refresh
       />
       <div className="relative mx-auto px-4 pb-20 pt-36">
@@ -174,14 +174,17 @@ const Page = async ({ params }) => {
             </div>
           </div>
           <Link href="/questions/ask" className="ml-auto inline-block shrink-0">
-            <ShimmerButton className="shadow-2xl">
+            <ShimmerButton
+              background="rgba(37, 99, 235, 1)"
+              className="shadow-xl shadow-blue-500/20"
+            >
               <span className="whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-white dark:from-white dark:to-slate-900/10 lg:text-lg">
                 Ask a question
               </span>
             </ShimmerButton>
           </Link>
         </div>
-        <hr className="my-4 border-white/40" />
+        <hr className="my-4 border-blue-100" />
         <div className="flex gap-4">
           <div className="flex shrink-0 flex-col items-center gap-4">
             <VoteButtons
@@ -221,7 +224,7 @@ const Page = async ({ params }) => {
                 <Link
                   key={tag}
                   href={`/questions?tag=${tag}`}
-                  className="inline-block rounded-lg bg-white/10 px-2 py-0.5 duration-200 hover:bg-white/20"
+                  className="inline-block rounded-lg bg-blue-50 px-2 py-0.5 text-blue-700 duration-200 hover:bg-blue-100"
                 >
                   #{tag}
                 </Link>
@@ -244,7 +247,7 @@ const Page = async ({ params }) => {
               <div className="block leading-tight">
                 <Link
                   href={`/users/${author.$id}/${slugify(author.name)}`}
-                  className="text-orange-500 hover:text-orange-600"
+                  className="text-blue-700 hover:text-blue-800"
                 >
                   {author.name}
                 </Link>
@@ -259,7 +262,7 @@ const Page = async ({ params }) => {
               type="question"
               typeId={question.$id}
             />
-            <hr className="my-4 border-white/40" />
+            <hr className="my-4 border-blue-100" />
           </div>
         </div>
         <Answers answers={toPlain(answers)} questionId={question.$id} />

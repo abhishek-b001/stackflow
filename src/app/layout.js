@@ -19,7 +19,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "RiverFlow",
+  title: "Stackflow",
   description:
     "Ask questions, share knowledge, and collaborate with developers",
 };
@@ -28,10 +28,10 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      data-color-mode="dark"
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} dark h-full antialiased`}
+      data-color-mode="light"
+      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col font-[var(--font-geist-sans)]">
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

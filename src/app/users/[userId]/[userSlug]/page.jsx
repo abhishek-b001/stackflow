@@ -29,31 +29,52 @@ const Page = async ({ params }) => {
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
-      <MagicCard className="w-full cursor-pointer overflow-hidden rounded-xl shadow-2xl">
+      <MagicCard
+        gradientColor="#dbeafe"
+        gradientOpacity={0.24}
+        gradientFrom="#93c5fd"
+        gradientTo="#c7d2fe"
+        className="w-full cursor-default overflow-hidden rounded-xl border border-blue-100 bg-white shadow-lg shadow-blue-900/5"
+      >
         <div className="flex min-h-[200px] w-full flex-col items-center justify-center gap-4 p-8 text-center">
-          <h2 className="text-xl font-medium text-neutral-300">Reputation</h2>
-          <p className="whitespace-nowrap text-5xl font-semibold text-white">
-            <NumberTicker value={user.prefs?.reputation ?? 0} />
+          <h2 className="text-xl font-medium text-slate-600">Reputation</h2>
+          <p className="whitespace-nowrap text-5xl font-semibold text-blue-700">
+            <NumberTicker
+              value={user.prefs?.reputation ?? 0}
+              className="text-blue-700"
+            />
           </p>
         </div>
       </MagicCard>
-      <MagicCard className="w-full cursor-pointer overflow-hidden rounded-xl shadow-2xl">
+      <MagicCard
+        gradientColor="#dbeafe"
+        gradientOpacity={0.24}
+        gradientFrom="#93c5fd"
+        gradientTo="#c7d2fe"
+        className="w-full cursor-default overflow-hidden rounded-xl border border-blue-100 bg-white shadow-lg shadow-blue-900/5"
+      >
         <div className="flex min-h-[200px] w-full flex-col items-center justify-center gap-4 p-8 text-center">
-          <h2 className="text-xl font-medium text-neutral-300">
+          <h2 className="text-xl font-medium text-slate-600">
             Questions asked
           </h2>
-          <p className="whitespace-nowrap text-5xl font-semibold text-white">
-            <NumberTicker value={questions.total} />
+          <p className="whitespace-nowrap text-5xl font-semibold text-blue-700">
+            <NumberTicker value={questions.total} className="text-blue-700" />
           </p>
         </div>
       </MagicCard>
-      <MagicCard className="w-full cursor-pointer overflow-hidden rounded-xl shadow-2xl">
+      <MagicCard
+        gradientColor="#dbeafe"
+        gradientOpacity={0.24}
+        gradientFrom="#93c5fd"
+        gradientTo="#c7d2fe"
+        className="w-full cursor-default overflow-hidden rounded-xl border border-blue-100 bg-white shadow-lg shadow-blue-900/5"
+      >
         <div className="flex min-h-[200px] w-full flex-col items-center justify-center gap-4 p-8 text-center">
-          <h2 className="text-xl font-medium text-neutral-300">
+          <h2 className="text-xl font-medium text-slate-600">
             Answers given
           </h2>
-          <p className="whitespace-nowrap text-5xl font-semibold text-white">
-            <NumberTicker value={answers.total} />
+          <p className="whitespace-nowrap text-5xl font-semibold text-blue-700">
+            <NumberTicker value={answers.total} className="text-blue-700" />
           </p>
         </div>
       </MagicCard>

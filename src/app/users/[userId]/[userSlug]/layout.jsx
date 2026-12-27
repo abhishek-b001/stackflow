@@ -21,10 +21,11 @@ const Layout = async ({ children, params }) => {
                   name: user.name,
                   width: 200,
                   height: 200,
+                  background: "2563EB",
                 })
               }
               alt={user.name}
-              className="h-full w-full rounded-xl object-cover"
+              className="h-full w-full rounded-xl border border-blue-100 object-cover shadow-lg shadow-blue-900/10"
             />
           </picture>
         </div>
@@ -32,12 +33,12 @@ const Layout = async ({ children, params }) => {
           <div className="flex items-start justify-between">
             <div className="block space-y-0.5">
               <h1 className="text-3xl font-bold">{user.name}</h1>
-              <p className="text-lg text-gray-500">{user.email}</p>
-              <p className="flex items-center gap-1 text-sm font-bold text-gray-500">
+              <p className="text-lg text-slate-600">{user.email}</p>
+              <p className="flex items-center gap-1 text-sm font-bold text-slate-500">
                 <IconUserFilled className="w-4 shrink-0" /> Dropped{" "}
                 {convertDateToRelativeTime(new Date(user.$createdAt))},
               </p>
-              <p className="flex items-center gap-1 text-sm text-gray-500">
+              <p className="flex items-center gap-1 text-sm text-slate-500">
                 <IconClockFilled className="w-4 shrink-0" /> Last activity&nbsp;
                 {convertDateToRelativeTime(new Date(user.$updatedAt))}
               </p>

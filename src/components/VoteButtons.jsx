@@ -74,10 +74,10 @@ const VoteButtons = ({ type, id, upvotes, downvotes, className }) => {
     <div className={cn("flex shrink-0 flex-col items-center justify-start gap-y-4", className)}>
       <button
         className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-full border p-1 duration-200 hover:bg-white/10",
+          "flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white p-1 text-slate-600 duration-200 hover:bg-blue-50",
           votedRow?.voteStatus === "upvoted"
-            ? "border-orange-500 text-orange-500"
-            : "border-white/30",
+            ? "border-blue-600 text-blue-600"
+            : "",
         )}
         onClick={() => toggleVote("upvoted")}
       >
@@ -86,10 +86,10 @@ const VoteButtons = ({ type, id, upvotes, downvotes, className }) => {
       <span>{voteResult}</span>
       <button
         className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-full border p-1 duration-200 hover:bg-white/10",
+          "flex h-10 w-10 items-center justify-center rounded-full border border-blue-200 bg-white p-1 text-slate-600 duration-200 hover:bg-blue-50",
           votedRow?.voteStatus === "downvoted"
-            ? "border-orange-500 text-orange-500"
-            : "border-white/30",
+            ? "border-blue-600 text-blue-600"
+            : "",
         )}
         onClick={() => toggleVote("downvoted")}
       >

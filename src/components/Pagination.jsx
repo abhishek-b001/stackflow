@@ -31,7 +31,7 @@ const Pagination = ({ className, total, limit }) => {
   return (
     <div className="flex items-center justify-center gap-4">
       <button
-        className={`${className} rounded-lg bg-white/10 px-2 py-0.5 duration-200 hover:bg-white/20`}
+        className={`${className} rounded-lg border border-blue-100 bg-white px-3 py-1 text-slate-700 shadow-sm duration-200 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50`}
         onClick={prev}
         disabled={page <= 1}
       >
@@ -41,7 +41,7 @@ const Pagination = ({ className, total, limit }) => {
         {page} of {totalPages || "1"}
       </span>
       <button
-        className={`${className} rounded-lg bg-white/10 px-2 py-0.5 duration-200 hover:bg-white/20`}
+        className={`${className} rounded-lg border border-blue-100 bg-white px-3 py-1 text-slate-700 shadow-sm duration-200 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50`}
         onClick={next}
         disabled={page >= totalPages}
       >

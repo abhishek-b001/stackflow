@@ -18,7 +18,7 @@ const AskQuestionPage = () => {
   if (!hydrated) {
     return (
       <div className="container mx-auto px-4 pb-20 pt-32">
-        <p className="text-neutral-400">Loading...</p>
+        <p className="text-slate-500">Loading...</p>
       </div>
     );
   }

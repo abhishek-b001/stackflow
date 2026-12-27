@@ -53,7 +53,7 @@ const Page = async ({ params, searchParams }) => {
             </div>
             <Link
               href={`/questions/${ans.questionId}/${slugify(ans.question.title)}`}
-              className="mt-3 inline-block shrink-0 rounded bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600"
+              className="mt-3 inline-block shrink-0 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-blue-700"
             >
               Question
             </Link>

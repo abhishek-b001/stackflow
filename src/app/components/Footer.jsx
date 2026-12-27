@@ -27,14 +27,14 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative block overflow-hidden border-t border-gray-200 bg-white text-gray-800 py-20">
+    <footer className="relative block overflow-hidden border-t border-blue-100 bg-white/80 py-20 text-slate-800">
       <div className="container relative z-10 mx-auto px-4">
         <ul className="flex flex-wrap items-center justify-center gap-3">
           {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="text-gray-700 hover:text-black transition-colors"
+                className="text-slate-600 transition-colors hover:text-black"
               >
                 {item.title}
               </Link>
@@ -42,7 +42,7 @@ const Footer = () => {
           ))}
         </ul>
 
-        <div className="mt-4 text-center text-gray-500">
+        <div className="mt-4 text-center text-slate-500">
           &copy; {new Date().getFullYear()} Riverpod
         </div>
       </div>

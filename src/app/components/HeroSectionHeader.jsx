@@ -64,7 +64,7 @@ const HeroSectionHeader = () => {
             </p>
 
             <div className="flex justify-center text-slate-700">
-              <p className="rounded-2xl border border-blue-100 bg-white/80 p-2 text-center text-[12px] tracking-wide shadow-lg shadow-pink-500/25 backdrop-blur-sm sm:text-[14px]">
+              <p className="rounded-2xl border border-blue-100 bg-white/80 p-2 text-center text-[12px] tracking-wide shadow-lg shadow-blue-900/5 backdrop-blur-sm sm:text-[14px]">
                 A StackOverflow Clone{" "}
                 <span className="italic font-bold">built with love.</span>
               </p>

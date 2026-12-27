@@ -64,13 +64,13 @@ const Comments = ({ comments: initialComments, type, typeId, className }) => {
     <div className={cn("flex flex-col gap-2 pl-4", className)}>
       {comments.rows.map((comment) => (
         <React.Fragment key={comment.$id}>
-          <hr className="border-white/40" />
+          <hr className="border-blue-100" />
           <div className="flex gap-2">
             <p className="text-sm">
               {comment.content} -{" "}
               <Link
                 href={`/users/${comment.authorId}/${slugify(comment.author.name)}`}
-                className="text-orange-500 hover:text-orange-600"
+                className="text-blue-700 hover:text-blue-800"
               >
                 {comment.author.name}
               </Link>{" "}
@@ -89,16 +89,16 @@ const Comments = ({ comments: initialComments, type, typeId, className }) => {
           </div>
         </React.Fragment>
       ))}
-      <hr className="border-white/40" />
+      <hr className="border-blue-100" />
       <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <textarea
-          className="w-full rounded-md border border-white/20 bg-white/10 p-2 outline-none"
+          className="w-full rounded-md border border-blue-100 bg-white p-2 text-slate-800 outline-none placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
           rows={1}
           placeholder="Add a comment..."
           value={newComment}
           onChange={(event) => setNewComment(event.target.value)}
         />
-        <button className="shrink-0 rounded bg-orange-500 px-4 py-2 font-bold text-white hover:bg-orange-600">
+        <button className="shrink-0 rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-blue-700">
           Add Comment
         </button>
       </form>
